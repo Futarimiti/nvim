@@ -35,7 +35,6 @@ vim.lsp.config('*', { root_markers = { '.git' } })
 -- this will eventually call vim.lsp.start() with opts
 vim.lsp.enable {
   'luals',
-  'texlab',
   'ruff',
   'basedpyright-no-diagnostics',
   'nixd',
