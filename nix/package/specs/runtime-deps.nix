@@ -2,7 +2,7 @@
 {
   config.specs.runtime-deps = {
     data = null;
-    extraPackages = with pkgs; [
+    runtimePkgs = with pkgs; [
       autojump # :J
       ripgrep # :grep
     ];

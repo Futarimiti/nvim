@@ -1,12 +1,8 @@
-{
-  pkgs,
-  inputs,
-  ...
-}:
+{ pkgs, ... }:
 {
   config.specs.formatters = {
     data = null;
-    extraPackages = with pkgs; [
+    runtimePkgs = with pkgs; [
       stylish-haskell
       haskellPackages.cabal-fmt
       stylua

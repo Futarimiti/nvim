@@ -2,7 +2,7 @@
 {
   config.specs.lsps = {
     data = null;
-    extraPackages = with pkgs; [
+    runtimePkgs = with pkgs; [
       lua-language-server
       ruff
       basedpyright

@@ -13,45 +13,8 @@
   };
 
   outputs =
-    {
-      nixpkgs,
-      wrappers,
-      flake-parts,
-      tree-sitter-atob,
-      ...
-    }@inputs:
-    flake-parts.lib.mkFlake { inherit inputs; } {
-      perSystem =
-        { system, ... }:
-        let
-          pkgs = import nixpkgs {
-            inherit system;
-            # vimPlugins that lack license are automatically marked unfree
-            # (even when they are actually not)
-            # must allow unfree for successful evaluation
-            config.allowUnfreePredicate = pkg: pkg.passthru.vimPlugin;
-            overlays = [ tree-sitter-atob.overlays.${system}.default ];
-          };
-          module = nixpkgs.lib.modules.importApply nix/module inputs;
-          wrapper = wrappers.lib.evalModule module;
-        in
-        {
-          packages.default = wrapper.config.wrap { inherit pkgs; };
-          devShells.default = pkgs.mkShell {
-            packages = with pkgs; [
-              just
-              python3
-              cachix
-            ];
-          };
-        };
-      systems = [
-        "x86_64-linux"
-        # "aarch64-linux"
-        # "x86_64-darwin"
-        "aarch64-darwin"
-      ];
-    };
+    { nixpkgs, flake-parts, ... }@inputs:
+    flake-parts.lib.mkFlake { inherit inputs; } (import ./nix);
 
   nixConfig = {
     extra-substituters = [

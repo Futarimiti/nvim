@@ -15,6 +15,6 @@
         p.treewalker-nvim
         p.treesj
       ];
-    extraPackages = [ ];
+    runtimePkgs = [ ];
   };
 }
