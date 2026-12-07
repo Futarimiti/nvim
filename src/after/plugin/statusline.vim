@@ -20,8 +20,9 @@ endfunction
 function s:rhs(buf) abort
   let fugitive = s:fugitive()
   let obsession = s:obsession()
+  let macro = s:macro()
   let watch = s:watch()
-  return [watch, '%h', '%r', fugitive, obsession]
+  return [macro, watch, '%h', '%r', fugitive, obsession]
 endfunction
 
 """ components
@@ -70,6 +71,16 @@ endfunction
 function s:fugitive() abort
   packadd vim-fugitive
   return FugitiveStatusline()->statusline#escape()
+endfunction
+
+function s:macro() abort
+  let name = reg_recording()
+  if empty(name)
+    return ''
+  else
+    let hl = 'Special'
+    return $'%#{hl}#<@{name}>%#StatusLine#'
+  endif
 endfunction
 
 function s:watch() abort

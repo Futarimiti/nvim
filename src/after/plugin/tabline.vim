@@ -5,24 +5,8 @@ function s:tabline() abort
         \->map({ _, tab -> s:tabsegment(tab.tabnr) })
         \->join()
   let lhs = tablist
-  let rhs = [s:showcmd(), s:macro()]
-        \->filter({ _, s -> !empty(s) })
-        \->join()
+  let rhs = ""
   return $'{lhs}%={rhs}'
-endfunction
-
-function s:showcmd() abort
-  return &showcmdloc is 'tabline' ? '%S' : ''
-endfunction
-
-function s:macro() abort
-  let name = reg_recording()
-  if empty(name)
-    return ''
-  else
-    let hl = 'Normal'
-    return $'%#{hl}#[@{name}]'
-  endif
 endfunction
 
 function s:obsession() abort
