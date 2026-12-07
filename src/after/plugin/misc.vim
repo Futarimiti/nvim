@@ -28,3 +28,6 @@ xnoremap <silent> gC :s/\v<(.)(\w*)/\u\1\L\2/g<Bar>noh<CR>
 
 " <S-CR> default behaviour is unnoticeable
 noremap <S-CR> <NOP>
+
+" en-dash
+inoremap <expr> <M--> nr2char(0x2013)
