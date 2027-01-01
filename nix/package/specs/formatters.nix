@@ -14,6 +14,7 @@
       python312Packages.sqlparse # sqlformat
       typstyle
       js-beautify
+      comma-first
     ];
   };
 }

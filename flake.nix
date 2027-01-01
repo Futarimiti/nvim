@@ -10,6 +10,10 @@
       url = "github:Futarimiti/tree-sitter-atob";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    cf = {
+      url = "github:Futarimiti/comma-first";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

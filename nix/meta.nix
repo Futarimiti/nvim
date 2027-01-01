@@ -14,7 +14,10 @@
         # (even when they are actually not)
         # must allow unfree for successful evaluation
         config.allowUnfreePredicate = pkg: pkg.passthru.vimPlugin;
-        overlays = [ inputs.tree-sitter-atob.overlays.${system}.default ];
+        overlays = [
+          inputs.tree-sitter-atob.overlays.${system}.default
+          inputs.cf.overlays.default
+        ];
       };
     };
   };
